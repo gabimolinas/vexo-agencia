@@ -114,6 +114,9 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;word-break:break-all}
 .snow i{position:absolute;top:-24px;left:var(--x);font-style:normal;color:#fff;font-size:var(--s);opacity:.85;animation:fall var(--t) linear infinite;animation-delay:var(--d)}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}}
+.toast{position:fixed;left:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 92px);width:max-content;z-index:18;pointer-events:none;background:var(--surface);border:2px solid var(--b);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.35;box-shadow:0 8px 22px rgba(0,0,0,.45);opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s}
+.toast.show{opacity:1;transform:none}
+.toast small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
 @media(min-width:640px){#plats{grid-template-columns:repeat(4,1fr)}.modal{align-items:center}.sheet{border-radius:22px}.grid{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -189,6 +192,8 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;word-break:break-all}
 </div>
 
 <a class="fab" href="https://wa.me/5493426312752" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.200c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .500l-.3.400-.4.400c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.500Z"/></svg></a>
+
+<div class="toast" id="toast" aria-hidden="true"></div>
 
 <div class="bar"><div class="in">
 <div><small id="barInfo">Elegí un paquete</small><div class="tot" id="barTot">$0</div></div>
@@ -461,6 +466,22 @@ renderPlats(); renderServs(); renderPkgs(); buildPromo();
   var S = "", f = ["❄","❅","❆"];
   for(var j=0;j<28;j++) S += '<i style="--x:'+Math.round(Math.random()*100)+'%;--s:'+(10+Math.round(Math.random()*12))+'px;--t:'+(8+Math.round(Math.random()*8))+'s;--d:-'+Math.round(Math.random()*14)+'s;--dx:'+(Math.round(Math.random()*60)-30)+'px">'+f[j%3]+'</i>';
   $("snow").innerHTML = S;
+})();
+(function(){
+  var P = [["seguidores",[200,500,1000,2500,5000,10000]],["likes",[500,1000,2500,5000]],["vistas",[10000,30000,50000,100000]]];
+  var N = ["Instagram","TikTok","Facebook","YouTube"], E = ["🎁","🛒","🎄","⭐"], last = "", t = $("toast");
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function show(){
+    var g = pick(P), q = pick(g[1]), m;
+    do { m = "Un cliente compró " + qty(q) + " " + g[0]; } while(m===last && (q = pick(g[1])));
+    last = m;
+    t.innerHTML = pick(E) + " <b></b><small></small>";
+    t.firstElementChild.textContent = m;
+    t.lastElementChild.textContent = "en " + pick(N) + " · hace " + (1+Math.floor(Math.random()*14)) + " min";
+    t.classList.add("show");
+    setTimeout(function(){ t.classList.remove("show"); setTimeout(show, 5000); }, 5000);
+  }
+  setTimeout(show, 4000);
 })();
 </script>
 </body>

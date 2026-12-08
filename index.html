@@ -205,7 +205,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;word-break:break-all}
 <dl id="sum"></dl>
 <div class="big"><small>Total a transferir</small><div id="mTot"></div></div>
 <div id="aliases"></div>
-<p class="warn">Transferí a cualquiera de los dos alias. Entrega habitual en menos de 24 hs, con posible demora de hasta 72 hs por demanda. No se realizan reembolsos.</p>
+<p class="warn">Transferí al alias de arriba. Entrega habitual en menos de 24 hs, con posible demora de hasta 72 hs por demanda. No se realizan reembolsos.</p>
 <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
 <button class="btn ghost" id="close" type="button">Volver y editar</button>
 </div></div>
@@ -213,7 +213,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;word-break:break-all}
 <script>
 /* ====== DATOS EDITABLES ====== */
 var WHATSAPP = "5493426312752";
-var ALIASES = ["vexo.agencia.ar", "vexo.agencia.es"];
+var ALIASES = ["vexo.agencia.ar"];
 var PRECIOS = {
   Seguidores: {
     sin: [[200,2000,2667],[500,3500,4667],[1000,4500,6000],[2500,9500,12667],[5000,17000,22667],[10000,33900,45200]],
@@ -414,7 +414,7 @@ function checkLink(l){
 }
 function renderAliases(){
   $("aliases").innerHTML = ALIASES.map(function(a,i){
-    return '<div class="alias"><div><small>Alias '+(i+1)+' para transferir</small><b></b></div>'+
+    return '<div class="alias"><div><small>Alias para transferir</small><b></b></div>'+
       '<button class="btn ghost copy" type="button" data-i="'+i+'" style="width:auto;margin:0">Copiar</button></div>';
   }).join("");
   var bs = $("aliases").getElementsByTagName("b");
@@ -435,7 +435,7 @@ $("finish").onclick = function(){
     "🛒 Servicio: " + detalle() + "\n" +
     "🔗 Link: " + l + "\n" +
     "💰 Total a pagar: " + money(c[1]) + (c[2] ? " ("+pct(c)+"% OFF, antes " + money(c[2]) + ")" : "") + "\n\n" +
-    "Ya realicé la transferencia a uno de los alias (" + ALIASES.join(" / ") + "). Les envío el comprobante a continuación 👇";
+    "Ya realicé la transferencia al alias (" + ALIASES.join(" / ") + "). Les envío el comprobante a continuación 👇";
   $("wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
   $("modal").classList.add("open");
 };

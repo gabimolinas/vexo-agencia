@@ -4,21 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vexo Agencia | Seguidores, likes y vistas</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23d62839'/><stop offset='1' stop-color='%231f8a4c'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><text x='32' y='47' font-size='44' font-weight='700' font-family='Arial,sans-serif' text-anchor='middle' fill='%23fff8ec'>v</text><circle cx='50' cy='14' r='5' fill='%23ffd166'/></svg>">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0a1f16">
 <meta name="description" content="Seguidores, likes y vistas para Instagram, TikTok, Facebook y YouTube. 25% OFF en seguidores, 10% OFF en likes y 50% OFF en vistas. Pedí por WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="Vexo Agencia">
 <meta property="og:title" content="Vexo Agencia | Seguidores, likes y vistas 🎄">
 <meta property="og:description" content="Ofertas navideñas: 25% OFF en seguidores, 10% OFF en likes y 50% OFF en vistas. Elegí, transferí y pedí por WhatsApp.">
-<meta property="og:url" content="https://TU-DOMINIO.com/">
-<meta property="og:image" content="https://TU-DOMINIO.com/preview.png">
+<meta property="og:url" content="https://vexoagencia.store/">
+<meta property="og:image" content="https://vexoagencia.store/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vexo Agencia: seguidores, likes y vistas con ofertas navideñas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vexo Agencia | Seguidores, likes y vistas 🎄">
 <meta name="twitter:description" content="Ofertas navideñas: 25% OFF en seguidores, 10% OFF en likes y 50% OFF en vistas.">
-<meta name="twitter:image" content="https://TU-DOMINIO.com/preview.png">
+<meta name="twitter:image" content="https://vexoagencia.store/preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -145,6 +150,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;word-break:break-all}
 .item b{display:block}
 .item span{color:var(--muted);font-size:13px}
 .item button{background:none;border:0;color:#ff8f8f;font-size:20px;cursor:pointer;padding:6px}
+.secure{display:flex;gap:8px;align-items:center;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.45);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.4;margin-top:10px}
 @media(min-width:640px){#plats{grid-template-columns:repeat(4,1fr)}.modal{align-items:center}.sheet{border-radius:22px}.grid{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -207,6 +213,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;word-break:break-all}
 <input type="url" id="link" placeholder="Pegá el link acá" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" aria-label="Link">
 <p class="msg" id="msg" role="alert"></p>
 <button class="btn ghost" id="add" type="button" style="width:100%;margin-top:6px">➕ Agregar al pedido y sumar otro servicio</button>
+<div class="secure"><span aria-hidden="true">🔒</span><span><b>Nunca te pedimos tu contraseña.</b> Solo necesitamos el link, y tu cuenta tiene que estar en modo público.</span></div>
 </section>
 
 <section class="step" id="cartSec" hidden>
@@ -250,6 +257,7 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;word-break:break-all}
 <div class="big"><small>Total a transferir</small><div id="mTot"></div></div>
 <div id="aliases"></div>
 <p class="warn">Transferí al alias de arriba. Entrega habitual en menos de 24 hs, con posible demora de hasta 72 hs por demanda. No se realizan reembolsos.</p>
+<div class="secure"><span aria-hidden="true">🔒</span><span><b>No pedimos contraseña.</b> Para hacer tu pedido solo usamos el link que pegaste.</span></div>
 <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
 <button class="btn ghost" id="close" type="button">Volver y editar</button>
 </div></div>

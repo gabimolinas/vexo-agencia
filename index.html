@@ -146,10 +146,6 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;word-break:break-all}
 .cust label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
 .cust small{color:var(--muted);font-weight:400;font-size:13px}
 .msg.ok{color:#6ee7a0}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px;font-size:14px}
-.item b{display:block}
-.item span{color:var(--muted);font-size:13px}
-.item button{background:none;border:0;color:#ff8f8f;font-size:20px;cursor:pointer;padding:6px}
 .secure{display:flex;gap:8px;align-items:center;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.45);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.4;margin-top:10px}
 @media(min-width:640px){#plats{grid-template-columns:repeat(4,1fr)}.modal{align-items:center}.sheet{border-radius:22px}.grid{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -212,14 +208,9 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;word-break:break-all}
 <h2 id="linkTitle">4. Pegá el link</h2>
 <input type="url" id="link" placeholder="Pegá el link acá" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" aria-label="Link">
 <p class="msg" id="msg" role="alert"></p>
-<button class="btn ghost" id="add" type="button" style="width:100%;margin-top:6px">➕ Agregar al pedido y sumar otro servicio</button>
 <div class="secure"><span aria-hidden="true">🔒</span><span><b>Nunca te pedimos tu contraseña.</b> Solo necesitamos el link, y tu cuenta tiene que estar en modo público.</span></div>
 </section>
 
-<section class="step" id="cartSec" hidden>
-<h2>🛒 Tu pedido</h2>
-<div id="cart"></div>
-</section>
 
 <section class="notes">
 <div class="note"><h3>🛷 Tiempos de entrega</h3><p>Tu pedido llega en menos de 24 horas. En momentos de mucha demanda puede demorar hasta 72 horas.</p></div>
@@ -516,27 +507,6 @@ function showErr(b){
   $("msg").className = "msg"; $("msg").textContent = b.err;
   if(b.lk){ $("link").classList.add("err"); $("link").focus(); } else $("paquetes").scrollIntoView({behavior:"smooth"});
 }
-function renderCart(){
-  $("cartSec").hidden = !cart.length;
-  var box = $("cart"); box.innerHTML = "";
-  cart.forEach(function(it,i){
-    var d = document.createElement("div"); d.className = "item";
-    var t = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span");
-    b.textContent = it.plat + " · " + it.det;
-    s.textContent = money(it.p) + (it.c ? " (antes " + money(it.c) + ")" : "");
-    t.appendChild(b); t.appendChild(s);
-    var x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label","Quitar del pedido"); x.dataset.i = i;
-    d.appendChild(t); d.appendChild(x); box.appendChild(d);
-  });
-  renderBar();
-}
-$("cart").onclick = function(e){ var b = e.target.closest("button"); if(!b) return; cart.splice(+b.dataset.i,1); renderCart(); };
-$("add").onclick = function(){
-  var b = buildItem(); if(b.err){ showErr(b); return; }
-  cart.push(b.item); clearSel(); $("link").value = "";
-  renderCart(); renderPkgs();
-  $("msg").className = "msg ok"; $("msg").textContent = "✅ Agregado. Elegí otro servicio o tocá “Finalizar compra”.";
-};
 $("finish").onclick = function(){
   var items = cart.slice(), c = current();
   if(c || !items.length){ var b = buildItem(); if(b.err){ showErr(b); return; } items.push(b.item); $("link").value = b.item.link; }

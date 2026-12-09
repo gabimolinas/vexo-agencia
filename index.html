@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vexo Agencia | Seguidores, likes y vistas</title>
+<meta name="description" content="Seguidores, likes y vistas para Instagram, TikTok, Facebook y YouTube. 25% OFF en seguidores, 10% OFF en likes y 50% OFF en vistas. Pedí por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Vexo Agencia">
+<meta property="og:title" content="Vexo Agencia | Seguidores, likes y vistas 🎄">
+<meta property="og:description" content="Ofertas navideñas: 25% OFF en seguidores, 10% OFF en likes y 50% OFF en vistas. Elegí, transferí y pedí por WhatsApp.">
+<meta property="og:url" content="https://TU-DOMINIO.com/">
+<meta property="og:image" content="https://TU-DOMINIO.com/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vexo Agencia: seguidores, likes y vistas con ofertas navideñas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vexo Agencia | Seguidores, likes y vistas 🎄">
+<meta name="twitter:description" content="Ofertas navideñas: 25% OFF en seguidores, 10% OFF en likes y 50% OFF en vistas.">
+<meta name="twitter:image" content="https://TU-DOMINIO.com/preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -68,7 +83,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:18p
 .tot s{font:500 15px "DM Sans",sans-serif;color:#ff5c5c;text-decoration-color:#ff5c5c;margin-right:6px}
 .tot.disc{color:#3ddc84}
 .tag{position:absolute;top:-10px;right:10px;background:var(--grad);font:700 11px "DM Sans",sans-serif;padding:3px 9px;border-radius:99px}
-input[type=url]{width:100%;background:var(--surface);border:2px solid var(--line);border-radius:14px;color:var(--text);font:400 16px "DM Sans",sans-serif;padding:15px}
+input[type=url],input[type=number]{width:100%;background:var(--surface);border:2px solid var(--line);border-radius:14px;color:var(--text);font:400 16px "DM Sans",sans-serif;padding:15px}
 input.err{border-color:#ff6b6b}
 .info{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14px;color:var(--muted)}
 .info[hidden],.step h2 small:empty{display:none}
@@ -117,6 +132,19 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;word-break:break-all}
 .toast{position:fixed;left:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 92px);width:max-content;z-index:18;pointer-events:none;background:var(--surface);border:2px solid var(--b);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.35;box-shadow:0 8px 22px rgba(0,0,0,.45);opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s}
 .toast.show{opacity:1;transform:none}
 .toast small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.ctitle{font:700 14px "DM Sans",sans-serif;margin-bottom:8px}
+.count{display:flex;gap:8px;margin-bottom:16px}
+.count div{background:var(--surface);border:2px solid var(--b);border-radius:12px;min-width:62px;padding:8px 6px;text-align:center}
+.count b{display:block;font:800 26px/1.1 "Bricolage Grotesque",sans-serif;color:var(--b)}
+.count small{color:var(--muted);font-size:11px}
+.cust{margin-top:14px}
+.cust label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.cust small{color:var(--muted);font-weight:400;font-size:13px}
+.msg.ok{color:#6ee7a0}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+.item b{display:block}
+.item span{color:var(--muted);font-size:13px}
+.item button{background:none;border:0;color:#ff8f8f;font-size:20px;cursor:pointer;padding:6px}
 @media(min-width:640px){#plats{grid-template-columns:repeat(4,1fr)}.modal{align-items:center}.sheet{border-radius:22px}.grid{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -130,6 +158,8 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;word-break:break-all}
 
 <section class="hero">
 <div class="badges"><div class="badge" id="bS"></div><div class="badge" id="bL"></div><div class="badge" id="bV"></div></div>
+<div id="countwrap" hidden><div class="ctitle">⏰ Las ofertas navideñas terminan en:</div>
+<div class="count" role="timer"><div><b id="cD">0</b><small>días</small></div><div><b id="cH">00</b><small>horas</small></div><div><b id="cM">00</b><small>min</small></div><div><b id="cS">00</b><small>seg</small></div></div></div>
 <h1>Esta Navidad hacé crecer tu perfil con <em>Vexo Agencia</em> 🎅</h1>
 <p>Seguidores, likes y vistas para Instagram, TikTok, Facebook y YouTube. Elegí, transferí y listo: tu pedido se coordina por WhatsApp.</p>
 <a class="btn" href="#plataforma">🎁 Armar mi pedido</a>
@@ -148,10 +178,6 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;word-break:break-all}
 <section class="step" id="paquetes">
 <h2>3. Elegí el paquete <small id="hint"></small></h2>
 <div class="offnote" id="offNote" hidden></div>
-<div class="toggle" id="gar" hidden>
-<button type="button" data-g="0" class="on">Sin garantía</button>
-<button type="button" data-g="1">Con garantía</button>
-</div>
 <div class="info" id="garInfo" hidden>
 <p><b>🚀 ¡Tenemos dos tipos de seguidores para ofrecerte!</b></p>
 <p class="h"><b>🔹 SEGUIDORES ECONÓMICOS (SIN GARANTÍA)</b></p>
@@ -161,18 +187,31 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;word-break:break-all}
 <p>🔥 Seguidores de excelente calidad.</p>
 <p>✅ Caídas mínimas, prácticamente inexistentes. Si durante ese período se producen bajas, se reponen sin costo adicional.</p>
 </div>
+<div class="toggle" id="gar" hidden>
+<button type="button" data-g="0" class="on">Sin garantía</button>
+<button type="button" data-g="1">Con garantía</button>
+</div>
 <div class="toggle" id="dur" hidden>
 <button type="button" data-d="1" class="on">1 hora</button>
 <button type="button" data-d="2">2 horas</button>
 <button type="button" data-d="3">3 horas</button>
 </div>
 <div class="grid" id="pkgs"></div>
+<div class="cust"><label for="cust">¿Necesitás otra cantidad? <small id="custRange"></small></label>
+<input type="number" id="cust" min="1" step="1" inputmode="numeric" placeholder="Escribí la cantidad que querés" autocomplete="off">
+<p class="msg" id="custMsg"></p></div>
 </section>
 
 <section class="step">
 <h2 id="linkTitle">4. Pegá el link</h2>
 <input type="url" id="link" placeholder="Pegá el link acá" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" aria-label="Link">
 <p class="msg" id="msg" role="alert"></p>
+<button class="btn ghost" id="add" type="button" style="width:100%;margin-top:6px">➕ Agregar al pedido y sumar otro servicio</button>
+</section>
+
+<section class="step" id="cartSec" hidden>
+<h2>🛒 Tu pedido</h2>
+<div id="cart"></div>
 </section>
 
 <section class="notes">
@@ -181,9 +220,14 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;word-break:break-all}
 
 <section class="step">
 <h2>Preguntas frecuentes</h2>
-<details><summary>¿Cómo pago?</summary><p>Los medios de pago son a través de transferencia bancaria, al finalizar la compra vas a ver el total exacto y un alias para transferir.</p></details>
 <details><summary>¿Necesitan mi contraseña?</summary><p>No. Solo necesitamos el link de tu perfil o publicación. Tu cuenta tiene que estar en modo público.</p></details>
+<details><summary>¿Cómo pago?</summary><p>Los medios de pago son a través de transferencia bancaria, al finalizar la compra vas a ver el total exacto y un alias para transferir.</p></details>
 <details><summary>¿Cómo envío el comprobante?</summary><p>Al tocar “Enviar pedido por WhatsApp” se arma el mensaje con tu pedido. Después adjuntás el comprobante en ese mismo chat.</p></details>
+<details><summary>¿Cuánto tarda en llegar mi pedido?</summary><p>Tu pedido llega en menos de 24 horas. En momentos de mucha demanda puede demorar hasta 72 horas.</p></details>
+<details><summary>¿Cómo uso la garantía?</summary><p>Si tu pedido es con garantía y notás bajas dentro de los 30 días, escribinos por WhatsApp con tu pedido y lo revisamos para reponerlos.</p></details>
+<details><summary>¿Los likes, vistas y espectadores en vivo tienen garantía?</summary><p>No, la garantía aplica solo a los seguidores premium.</p></details>
+<details><summary>¿Qué link tengo que pegar?</summary><p>Para seguidores o suscriptores, el link de tu perfil o canal (también podés escribir tu @usuario). Para likes y vistas, el link de la publicación o video. Para espectadores en vivo, el link de tu transmisión de YouTube.</p></details>
+<details><summary>¿Hacen reembolsos?</summary><p>Una vez realizado el pago no hacemos devoluciones.</p></details>
 </section>
 
 <section class="note policy"><h3>Política de reembolsos</h3><p>Una vez realizado el pago no hacemos devoluciones.</p></section>
@@ -242,10 +286,13 @@ function buildPromo(){
   $("promo").innerHTML = "🎄 <b>"+s+"</b> seguidores · <b>"+l+"</b> likes · <b>"+v+"</b> vistas";
   $("bS").textContent = "🎁 "+s+" seguidores"; $("bL").textContent = "⭐ "+l+" likes"; $("bV").textContent = "🎅 "+v+" vistas";
 }
+/* Fin de la promo (hora de Argentina). Cambiá la fecha acá. */
+var PROMO_FIN = new Date("2026-12-31T23:59:59-03:00");
 var MAS_VENDIDO = {Seguidores:1000, Likes:1000, Vistas:30000};
 /* ============================== */
 
-var st = {plat:"Instagram", serv:"Seguidores", gar:0, dur:1, pkg:null};
+var st = {plat:"Instagram", serv:"Seguidores", gar:0, dur:1, pkg:null, custom:null};
+var cart = [];
 var LIVE = "Espectadores en vivo";
 function durTxt(){ return st.dur===1 ? "1 hora" : st.dur + " horas"; }
 var $ = function(id){return document.getElementById(id)};
@@ -267,11 +314,32 @@ function list(){
   return st.serv==="Seguidores" ? (st.gar ? p.con : p.sin) : p;
 }
 function current(){
-  if(st.pkg===null) return null;
-  var l = list();
-  for(var i=0;i<l.length;i++) if(l[i][0]===st.pkg) return l[i];
-  return null;
+  if(st.pkg!==null){
+    var l = list();
+    for(var i=0;i<l.length;i++) if(l[i][0]===st.pkg) return l[i];
+    return null;
+  }
+  return st.custom ? calcCustom(st.custom) : null;
 }
+function custRange(){ var l = list(); return [l[0][0], l[l.length-1][0]*5]; }
+function calcCustom(n){
+  var l = list(), r = custRange();
+  if(!(n>=r[0] && n<=r[1])) return null;
+  var t = l[0], nx = null;
+  for(var i=0;i<l.length;i++){ if(l[i][0]<=n) t = l[i]; else { nx = l[i]; break; } }
+  var p = Math.round(n*t[1]/t[0]), c = t[2] ? Math.round(n*t[2]/t[0]) : 0;
+  if(nx){ p = Math.min(p, nx[1]); if(c) c = Math.min(c, nx[2]); }
+  return [n, p, c || undefined];
+}
+function updateCustom(){
+  var r = custRange(), m = $("custMsg"), v = $("cust").value.trim();
+  $("custRange").textContent = "(entre " + qty(r[0]) + " y " + qty(r[1]) + ")";
+  if(v===""){ m.className = "msg"; m.textContent = ""; return; }
+  var c = st.custom ? calcCustom(st.custom) : null;
+  if(c){ m.className = "msg ok"; m.textContent = "✅ " + qty(c[0]) + " " + nm() + ": " + money(c[1]) + (c[2] ? " (antes " + money(c[2]) + ")" : ""); }
+  else { m.className = "msg"; m.textContent = "Ingresá una cantidad entre " + qty(r[0]) + " y " + qty(r[1]) + "."; }
+}
+function clearSel(){ st.pkg = null; st.custom = null; $("cust").value = ""; }
 function servs(){
   if(st.plat==="YouTube") return ["Suscriptores","Likes","Vistas",LIVE];
   return ["Seguidores","Likes","Vistas"];
@@ -305,13 +373,16 @@ function renderPkgs(){
       (x[2]?'<em class="off">'+pct(x)+'% OFF</em>':'')+
       '<b>'+qty(x[0])+'</b><span>'+nm()+'</span>'+(x[2]?'<del>'+money(x[2])+'</del>':'')+'<strong>'+money(x[1])+'</strong></button>';
   }).join("");
+  updateCustom();
   renderBar();
 }
 function renderBar(){
-  var c = current();
-  $("barTot").className = "tot" + (c && c[2] ? " disc" : "");
-  $("barTot").innerHTML = c ? (c[2] ? "<s>"+money(c[2])+"</s>" : "") + money(c[1]) : "$0";
-  $("barInfo").textContent = c ? qty(c[0])+" "+nm()+(st.serv===LIVE ? " ("+durTxt()+")" : "")+" · "+st.plat+(c[2] ? " · "+pct(c)+"% OFF" : "") : "Elegí un paquete";
+  var c = current(), P = 0, C = 0, n = cart.length;
+  cart.forEach(function(i){ P += i.p; C += i.c || i.p; });
+  if(c){ P += c[1]; C += c[2] || c[1]; n++; }
+  $("barTot").className = "tot" + (C>P ? " disc" : "");
+  $("barTot").innerHTML = n ? (C>P ? "<s>"+money(C)+"</s>" : "") + money(P) : "$0";
+  $("barInfo").textContent = n>1 ? n+" servicios en tu pedido" : c ? qty(c[0])+" "+nm()+(st.serv===LIVE ? " ("+durTxt()+")" : "")+" · "+st.plat+(c[2] ? " · "+pct(c)+"% OFF" : "") : n===1 ? cart[0].det+" · "+cart[0].plat : "Elegí un paquete";
 }
 function pick(group, el, key){
   var btns = $(group).children;
@@ -321,13 +392,13 @@ function pick(group, el, key){
 $("plats").onclick = function(e){
   var b = e.target.closest(".chip"); if(!b) return;
   var prev = st.plat; st.plat = b.dataset.v;
-  if(prev==="YouTube" || st.plat==="YouTube") st.pkg = null;
-  if(servs().indexOf(st.serv)<0){ st.serv = servs()[0]; st.pkg = null; }
+  if(prev==="YouTube" || st.plat==="YouTube") clearSel();
+  if(servs().indexOf(st.serv)<0){ st.serv = servs()[0]; clearSel(); }
   renderPlats(); renderServs(); renderPkgs();
 };
 $("servs").onclick = function(e){
   var b = e.target.closest(".tab"); if(!b) return;
-  st.serv = b.dataset.v; st.pkg = null; renderServs(); renderPkgs();
+  st.serv = b.dataset.v; clearSel(); renderServs(); renderPkgs();
   $("paquetes").scrollIntoView({behavior:"smooth"});
 };
 $("gar").onclick = function(e){
@@ -346,10 +417,16 @@ $("dur").onclick = function(e){
 };
 $("pkgs").onclick = function(e){
   var b = e.target.closest(".pkg"); if(!b) return;
-  st.pkg = +b.dataset.q; renderPkgs();
-  $("msg").textContent = "";
+  st.pkg = +b.dataset.q; st.custom = null; $("cust").value = ""; renderPkgs();
+  $("msg").className = "msg"; $("msg").textContent = "";
 };
-$("link").oninput = function(){ this.classList.remove("err"); $("msg").textContent = ""; };
+$("link").oninput = function(){ this.classList.remove("err"); $("msg").className = "msg"; $("msg").textContent = ""; };
+$("cust").oninput = function(){
+  var v = this.value.trim(), n = parseInt(v,10);
+  st.custom = (v!=="" && n>0) ? n : null;
+  if(v!=="") st.pkg = null;
+  renderPkgs();
+};
 
 function detalle(){
   var c = current();
@@ -420,21 +497,66 @@ function renderAliases(){
   var bs = $("aliases").getElementsByTagName("b");
   for(var i=0;i<bs.length;i++) bs[i].textContent = ALIASES[i];
 }
-$("finish").onclick = function(){
+function buildItem(){
   var c = current(), raw = $("link").value.trim(), l = linkFrom(raw);
-  if(!c){ $("msg").textContent = "Elegí un paquete para continuar."; $("paquetes").scrollIntoView({behavior:"smooth"}); return; }
+  if(!c) return {err:"Elegí un paquete o escribí una cantidad válida.", pk:1};
   var err = (!esPerfil() && /^@/.test(raw)) ? "Para " + nm() + " necesitás el link de la publicación o video, no el usuario." : checkLink(l);
-  if(err){ $("link").classList.add("err"); $("msg").textContent = err; $("link").focus(); return; }
-  $("link").value = l;
-  $("sum").innerHTML = "<dt>Plataforma</dt><dd>"+st.plat+"</dd><dt>Servicio</dt><dd>"+detalle()+"</dd>"+(c[2] ? "<dt>Descuento</dt><dd>"+pct(c)+"% OFF (antes "+money(c[2])+")</dd>" : "")+"<dt>Link</dt><dd></dd>";
-  $("sum").lastChild.textContent = l;
-  $("mTot").textContent = money(c[1]);
+  if(err) return {err:err, lk:1};
+  return {item:{plat:st.plat, det:detalle(), p:c[1], c:c[2]||0, pc:c[2] ? pct(c) : 0, link:l}};
+}
+function showErr(b){
+  $("msg").className = "msg"; $("msg").textContent = b.err;
+  if(b.lk){ $("link").classList.add("err"); $("link").focus(); } else $("paquetes").scrollIntoView({behavior:"smooth"});
+}
+function renderCart(){
+  $("cartSec").hidden = !cart.length;
+  var box = $("cart"); box.innerHTML = "";
+  cart.forEach(function(it,i){
+    var d = document.createElement("div"); d.className = "item";
+    var t = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span");
+    b.textContent = it.plat + " · " + it.det;
+    s.textContent = money(it.p) + (it.c ? " (antes " + money(it.c) + ")" : "");
+    t.appendChild(b); t.appendChild(s);
+    var x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label","Quitar del pedido"); x.dataset.i = i;
+    d.appendChild(t); d.appendChild(x); box.appendChild(d);
+  });
+  renderBar();
+}
+$("cart").onclick = function(e){ var b = e.target.closest("button"); if(!b) return; cart.splice(+b.dataset.i,1); renderCart(); };
+$("add").onclick = function(){
+  var b = buildItem(); if(b.err){ showErr(b); return; }
+  cart.push(b.item); clearSel(); $("link").value = "";
+  renderCart(); renderPkgs();
+  $("msg").className = "msg ok"; $("msg").textContent = "✅ Agregado. Elegí otro servicio o tocá “Finalizar compra”.";
+};
+$("finish").onclick = function(){
+  var items = cart.slice(), c = current();
+  if(c || !items.length){ var b = buildItem(); if(b.err){ showErr(b); return; } items.push(b.item); $("link").value = b.item.link; }
+  var T = 0, sum = $("sum"), n = items.length;
+  sum.innerHTML = "";
+  var row = function(k,v,h){
+    var a = document.createElement("dt"); a.textContent = k; sum.appendChild(a);
+    if(h){ a.style.cssText = "grid-column:1/-1;color:var(--text);font-weight:700;margin-top:6px"; return; }
+    var d = document.createElement("dd"); d.textContent = v; sum.appendChild(d);
+  };
+  items.forEach(function(it,i){
+    T += it.p;
+    if(n>1) row("Servicio " + (i+1), "", 1);
+    row("Plataforma", it.plat); row("Servicio", it.det);
+    if(it.c) row("Descuento", it.pc + "% OFF (antes " + money(it.c) + ")");
+    row("Link", it.link);
+    if(n>1) row("Precio", money(it.p));
+  });
+  $("mTot").textContent = money(T);
   renderAliases();
-  var texto = "¡Hola! Quiero hacer un pedido 👋\n\n" +
-    "📱 Plataforma: " + st.plat + "\n" +
-    "🛒 Servicio: " + detalle() + "\n" +
-    "🔗 Link: " + l + "\n" +
-    "💰 Total a pagar: " + money(c[1]) + (c[2] ? " ("+pct(c)+"% OFF, antes " + money(c[2]) + ")" : "") + "\n\n" +
+  var body = items.map(function(it,i){
+    return (n>1 ? "*Servicio " + (i+1) + "*\n" : "") +
+      "📱 Plataforma: " + it.plat + "\n" +
+      "🛒 Servicio: " + it.det + "\n" +
+      "🔗 Link: " + it.link + (n>1 ? "\n💰 Precio: " + money(it.p) + (it.c ? " ("+it.pc+"% OFF, antes " + money(it.c) + ")" : "") : "");
+  }).join("\n\n");
+  var texto = "¡Hola! Quiero hacer un pedido 👋\n\n" + body + "\n\n" +
+    "💰 Total a pagar: " + money(T) + (n===1 && items[0].c ? " ("+items[0].pc+"% OFF, antes " + money(items[0].c) + ")" : "") + "\n\n" +
     "Ya realicé la transferencia al alias (" + ALIASES.join(" / ") + "). Les envío el comprobante a continuación 👇";
   $("wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
   $("modal").classList.add("open");
@@ -450,6 +572,21 @@ $("aliases").onclick = function(e){
   else { var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); try{document.execCommand("copy")}catch(x){} t.remove(); done(); }
 };
 renderPlats(); renderServs(); renderPkgs(); buildPromo();
+(function(){
+  var w = $("countwrap"), iv;
+  var p2 = function(n){ return (n<10?"0":"")+n; };
+  function tick(){
+    var d = PROMO_FIN - new Date();
+    if(d<=0){ w.hidden = true; clearInterval(iv); return; }
+    w.hidden = false;
+    var t = Math.floor(d/1000);
+    $("cD").textContent = Math.floor(t/86400);
+    $("cH").textContent = p2(Math.floor(t%86400/3600));
+    $("cM").textContent = p2(Math.floor(t%3600/60));
+    $("cS").textContent = p2(t%60);
+  }
+  tick(); iv = setInterval(tick, 1000);
+})();
 (function(){
   var cs = ["#ff4d4d","#ffd166","#4cd68a","#5ec8ff","#ff8fd0"], L = "";
   for(var i=0;i<24;i++) L += '<i style="--c:'+cs[i%5]+';--d:'+(i%6*.23).toFixed(2)+'s"></i>';
